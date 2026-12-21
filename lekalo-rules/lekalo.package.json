@@ -1,0 +1,21 @@
+{
+  "schema": "lekalo/package/v1",
+  "id": "pushhard-openapi-rules",
+  "version": "0.1.0",
+  "kind": "rules",
+  "files": [
+    "contracts/http.json"
+  ],
+  "rules": "contracts/http.json",
+  "compatibility": {
+    "runtimes": [
+      {
+        "id": "lekalo-php",
+        "version": ">=0.3.0, <1.0.0"
+      }
+    ],
+    "bindings": [
+      "php.static-router/v1"
+    ]
+  }
+}

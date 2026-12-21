@@ -1,0 +1,4237 @@
+{
+  "schema": "lekalo/contract-rules/v1",
+  "requires": [
+    "http.routes/v1"
+  ],
+  "bindings": {
+    "php.static-router/v1": {
+      "files": [
+        "api.php",
+        "routes/api.php",
+        "web.php",
+        "routes/web.php"
+      ],
+      "class": "Illuminate\\Support\\Facades\\Route",
+      "methods": {
+        "get": "GET",
+        "post": "POST",
+        "put": "PUT",
+        "patch": "PATCH",
+        "delete": "DELETE",
+        "options": "OPTIONS"
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "spec-routes-shape",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-auth-login",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/auth/login"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-auth-logout",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/auth/logout"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-auth-register",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/auth/register"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-auth-user",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/auth/user"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-deploy",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/deploy"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-deployments",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/deployments"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-deployments-deployment",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/deployments/{deployment}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-deployments-deployment-restore",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/deployments/{deployment}/restore"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-deployments-deployment-retry",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/deployments/{deployment}/retry"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-deployments-deployment-rollback",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/deployments/{deployment}/rollback"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-email-verification-notification",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/email/verification-notification"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-email-verify-user-hash",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/email/verify/{user}/{hash}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-invitations-invitation-accept",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/invitations/{invitation}/accept"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-invitations-invitation-decline",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/invitations/{invitation}/decline"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-meta",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/meta"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-delete-profile",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "DELETE"
+                },
+                "path": {
+                  "const": "/profile"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-patch-profile",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "PATCH"
+                },
+                "path": {
+                  "const": "/profile"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-patch-profile-password",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "PATCH"
+                },
+                "path": {
+                  "const": "/profile/password"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-projects",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/projects"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-projects",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/projects"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-projects-validate-repository",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/projects/validate-repository"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-delete-projects-project",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "DELETE"
+                },
+                "path": {
+                  "const": "/projects/{project}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-projects-project",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/projects/{project}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-put-projects-project",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "PUT"
+                },
+                "path": {
+                  "const": "/projects/{project}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-projects-project-available-servers",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/projects/{project}/available-servers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-projects-project-deploy",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/projects/{project}/deploy"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-projects-project-deploy-hook",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/projects/{project}/deploy-hook"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-projects-project-deploy-hook",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/projects/{project}/deploy-hook"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-projects-project-deployment-variables-preview",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/projects/{project}/deployment-variables/preview"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-projects-project-deployments",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/projects/{project}/deployments"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-projects-project-deployments-deployment",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/projects/{project}/deployments/{deployment}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-projects-project-deployments-deployment-cancel",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/projects/{project}/deployments/{deployment}/cancel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-projects-project-releases",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/projects/{project}/releases"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-projects-project-releases-deployment-activate",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/projects/{project}/releases/{deployment}/activate"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-projects-project-servers",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/projects/{project}/servers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-projects-project-servers",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/projects/{project}/servers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-delete-projects-project-servers-binding-id",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "DELETE"
+                },
+                "path": {
+                  "const": "/projects/{project}/servers/{binding_id}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-patch-projects-project-servers-binding-id",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "PATCH"
+                },
+                "path": {
+                  "const": "/projects/{project}/servers/{binding_id}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-projects-project-servers-binding-id-commands-validate",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/projects/{project}/servers/{binding_id}/commands/validate"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-projects-project-servers-binding-id-compose-retention",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/projects/{project}/servers/{binding_id}/compose-retention"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-projects-project-servers-binding-id-compose-retention-adopt-legacy",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/projects/{project}/servers/{binding_id}/compose-retention/adopt-legacy"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-projects-project-servers-binding-id-compose-retention-apply",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/projects/{project}/servers/{binding_id}/compose-retention/apply"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-projects-project-servers-binding-id-compose-retention-operations-operation",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/projects/{project}/servers/{binding_id}/compose-retention/operations/{operation}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-put-projects-project-servers-binding-id-compose-retention-pins-deployment",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "PUT"
+                },
+                "path": {
+                  "const": "/projects/{project}/servers/{binding_id}/compose-retention/pins/{deployment}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-projects-project-servers-binding-id-compose-retention-prepare",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/projects/{project}/servers/{binding_id}/compose-retention/prepare"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-patch-projects-project-servers-binding-id-env",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "PATCH"
+                },
+                "path": {
+                  "const": "/projects/{project}/servers/{binding_id}/env"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-put-projects-project-servers-binding-id-env",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "PUT"
+                },
+                "path": {
+                  "const": "/projects/{project}/servers/{binding_id}/env"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-projects-project-webhook",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/projects/{project}/webhook"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-put-projects-project-webhook",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "PUT"
+                },
+                "path": {
+                  "const": "/projects/{project}/webhook"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-projects-project-webhooks",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/projects/{project}/webhooks"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-delete-projects-project-webhooks-provider",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "DELETE"
+                },
+                "path": {
+                  "const": "/projects/{project}/webhooks/{provider}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-patch-projects-project-webhooks-provider",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "PATCH"
+                },
+                "path": {
+                  "const": "/projects/{project}/webhooks/{provider}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-projects-project-webhooks-provider",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/projects/{project}/webhooks/{provider}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-servers",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/servers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-servers",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/servers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-delete-servers-server",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "DELETE"
+                },
+                "path": {
+                  "const": "/servers/{server}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-servers-server",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/servers/{server}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-patch-servers-server",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "PATCH"
+                },
+                "path": {
+                  "const": "/servers/{server}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-servers-server-capabilities-check",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/servers/{server}/capabilities/check"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-servers-server-metrics",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/servers/{server}/metrics"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-tokens",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/tokens"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-tokens",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/tokens"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-tokens-abilities",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/tokens/abilities"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-delete-tokens-token",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "DELETE"
+                },
+                "path": {
+                  "const": "/tokens/{token}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-webhook-deploy-project-token",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/webhook/deploy/{project}/{token}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-webhook-deploy-project-token",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/webhook/deploy/{project}/{token}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-webhook-github-project",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/webhook/github/{project}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-webhook-gitlab-project",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/webhook/gitlab/{project}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-webhook-gitverse-project",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/webhook/gitverse/{project}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-workspaces",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/workspaces"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-workspaces",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/workspaces"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-delete-workspaces-workspace",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "DELETE"
+                },
+                "path": {
+                  "const": "/workspaces/{workspace}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-workspaces-workspace",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/workspaces/{workspace}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-patch-workspaces-workspace",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "PATCH"
+                },
+                "path": {
+                  "const": "/workspaces/{workspace}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-workspaces-workspace-archive",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/workspaces/{workspace}/archive"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-workspaces-workspace-audit",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/workspaces/{workspace}/audit"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-workspaces-workspace-audit-export",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/workspaces/{workspace}/audit/export"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-workspaces-workspace-capabilities",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/workspaces/{workspace}/capabilities"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-workspaces-workspace-invitations",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/workspaces/{workspace}/invitations"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-workspaces-workspace-invitations",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/workspaces/{workspace}/invitations"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-workspaces-workspace-invitations-invitation-resend",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/workspaces/{workspace}/invitations/{invitation}/resend"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-workspaces-workspace-invitations-invitation-revoke",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/workspaces/{workspace}/invitations/{invitation}/revoke"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-workspaces-workspace-leave",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/workspaces/{workspace}/leave"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-get-workspaces-workspace-members",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "GET"
+                },
+                "path": {
+                  "const": "/workspaces/{workspace}/members"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-delete-workspaces-workspace-members-member",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "DELETE"
+                },
+                "path": {
+                  "const": "/workspaces/{workspace}/members/{member}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-patch-workspaces-workspace-members-member",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "PATCH"
+                },
+                "path": {
+                  "const": "/workspaces/{workspace}/members/{member}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "op-post-workspaces-workspace-restore",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/[^\\s]*$"
+                }
+              }
+            },
+            "contains": {
+              "type": "object",
+              "required": [
+                "method",
+                "path"
+              ],
+              "properties": {
+                "method": {
+                  "const": "POST"
+                },
+                "path": {
+                  "const": "/workspaces/{workspace}/restore"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
