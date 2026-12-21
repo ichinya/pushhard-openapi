@@ -710,6 +710,7 @@ equal(
     'receiveDeployWebhookPost',
     'receiveGithubWebhook',
     'receiveGitlabWebhook',
+    'receiveGitverseWebhook',
     'registerUser',
   ],
   'public (unauthenticated) operation set drifted',
@@ -1317,6 +1318,22 @@ for (const value of [{}, { reason: 'retention_not_ready' }, { message: rejection
 
 log('info', 'compose_retention_contract_checked', { operations: 6, fixtures: composeRetentionFixtures.length })
 
+// Routes that intentionally live outside the OpenAPI surface (and therefore
+// outside MCP, since every spec operation with an operationId becomes a tool):
+// - `/` and `/login` are session/web stubs registered in routes/web.php and
+//   authenticated by session, not by PAT;
+// - `/deployments/{deployment}/stream` is the SSE stream, documented in
+//   docs/sse.md and deliberately excluded from OpenAPI paths and MCP.
+const outsideSurfacePaths = ['/', '/login', '/deployments/{deployment}/stream']
+for (const path of outsideSurfacePaths) {
+  invariant(!spec.paths?.[path], `path ${path} must stay outside the OpenAPI/MCP surface`)
+}
+invariant(spec.paths?.['/webhook/gitverse/{project}']?.post?.operationId === 'receiveGitverseWebhook', 'gitverse webhook receiver must be documented like github/gitlab')
+for (const receiver of ['receiveGithubWebhook', 'receiveGitlabWebhook', 'receiveGitverseWebhook']) {
+  const op = Object.values(spec.paths).flatMap((p) => Object.values(p ?? {})).find((o) => o?.operationId === receiver)
+  invariant(op && Array.isArray(op.security) && op.security.length === 0, `webhook receiver ${receiver} must remain public (security: [])`)
+}
+
 log('info', 'semantic_contract_passed', {
   operation_id: operation.operationId,
   capability_count: capabilityIds.enum.length,
@@ -1328,4 +1345,5 @@ log('info', 'semantic_contract_passed', {
   audit_allowlist_fields: propertyNames(auditEvent).length,
   audit_diff_allowlist_fields: propertyNames(auditDiff).length,
   command_validation_fixture_count: commandValidationFixtures.length,
+  outside_surface_paths: outsideSurfacePaths.length,
 })

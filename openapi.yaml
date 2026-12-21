@@ -7,8 +7,10 @@ info:
   description: |
     Self-hosted deployment automation platform.
     Spec-first contract — source of truth for api (PHP), web (Vue), and MCP.
-    Public webhooks and SSE stream live in routes/web.php (no /api/ prefix)
-    and are documented in docs/api.md, not in this spec.
+    Public webhooks live in routes/web.php (no /api/ prefix) and are
+    documented in this spec as public receivers (security: []); the SSE
+    stream is documented in docs/sse.md and is intentionally outside
+    OpenAPI paths and the MCP surface.
 
     Workspace context (D1): каждый workspace-scoped request адресует ровно
     один workspace. Существующие REST-операции принимают явный селектор —
@@ -8139,3 +8141,37 @@ paths:
         "401": { description: Bad signature }
 
         "422": { description: Immutable source snapshot or trusted critical-files comparison failed closed; no deploy is queued. }
+
+  /webhook/gitverse/{project}:
+
+    post:
+
+      operationId: receiveGitverseWebhook
+
+      tags: [ Webhooks ]
+
+      summary: GitVerse webhook receiver
+
+      security: [ ]
+
+      description: |
+        Uses the project's custom webhook secret: the URL token, the
+        `?secret=` query parameter, or the `X-Webhook-Secret` header must
+        match the configured secret. A non-zero full 40-character `after` SHA
+        is required. Throttled 30/мин.
+
+      parameters:
+
+        - $ref: '#/components/parameters/ProjectId'
+
+      responses:
+
+        "201": { description: Deploy queued }
+
+        "200": { description: Skipped/dedup }
+
+        "400": { description: Bad request }
+
+        "401": { description: Bad signature }
+
+        "422": { description: Immutable source snapshot or critical-files comparison failed closed; no deploy is queued. }
