@@ -3,8 +3,8 @@
 // The spec is the single source of truth (see README.md): this script reads the
 // bundled spec and emits contracts/http.json — a lekalo/contract-rules/v1
 // document whose checks require every declared operation to be present in the
-// `http.routes/v1` fact emitted by a language runtime (currently the PHP
-// static router binding).
+// `http.routes/v1` fact emitted by a language runtime (PHP static router and
+// PHP attribute router bindings).
 //
 // Usage:
 //   node lekalo-rules/generate.mjs [--permissive]
@@ -135,6 +135,10 @@ const document = {
         options: 'OPTIONS',
       },
     },
+    'php.attribute-router/v1': {
+      files: ['Api/', 'Controller/Api/', 'src/Controller/Api/'],
+      class: 'Symfony\\Component\\Routing\\Attribute\\Route',
+    },
   },
   checks,
 }
@@ -148,7 +152,7 @@ const manifest = {
   rules: 'contracts/http.json',
   compatibility: {
     runtimes: [{ id: 'lekalo-php', version: '>=0.3.0, <1.0.0' }],
-    bindings: ['php.static-router/v1'],
+    bindings: ['php.static-router/v1', 'php.attribute-router/v1'],
   },
 }
 
