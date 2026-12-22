@@ -15,7 +15,8 @@
       }
     ],
     "bindings": [
-      "php.static-router/v1"
+      "php.static-router/v1",
+      "php.attribute-router/v1"
     ]
   }
 }

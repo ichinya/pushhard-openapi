@@ -20,6 +20,14 @@
         "delete": "DELETE",
         "options": "OPTIONS"
       }
+    },
+    "php.attribute-router/v1": {
+      "files": [
+        "Api/",
+        "Controller/Api/",
+        "src/Controller/Api/"
+      ],
+      "class": "Symfony\\Component\\Routing\\Attribute\\Route"
     }
   },
   "checks": [
