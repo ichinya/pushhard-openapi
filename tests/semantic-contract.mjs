@@ -735,7 +735,7 @@ const legacyRoleMatrix = {
   createProjectProviderWebhook: ['admin', 'devops'],
   updateProjectProviderWebhook: ['admin', 'devops'],
   deleteProjectProviderWebhook: ['admin', 'devops'],
-  listProjectServers: ['admin', 'devops', 'viewer'],
+  listProjectServers: ['admin', 'devops'],
   createProjectServerBinding: ['admin', 'devops'],
   updateProjectServerBinding: ['admin', 'devops'],
   deleteProjectServerBinding: ['admin', 'devops'],
@@ -748,7 +748,7 @@ const legacyRoleMatrix = {
   getProjectServerComposeRetentionOperation: ['admin', 'devops', 'viewer'],
   mutateProjectServerEnv: ['admin', 'devops'],
   updateProjectServerEnv: ['admin', 'devops'],
-  listAvailableServers: ['admin', 'devops', 'viewer'],
+  listAvailableServers: ['admin', 'devops'],
   triggerProjectDeploy: ['admin', 'devops'],
   previewProjectDeploymentVariables: ['admin', 'devops'],
   listProjectDeployments: ['admin', 'devops', 'viewer'],
@@ -767,7 +767,7 @@ const legacyRoleMatrix = {
   retryDeployment: ['admin', 'devops'],
   rollbackDeployment: ['admin', 'devops'],
   restoreDeploymentBackup: ['admin', 'devops'],
-  listProjectReleases: ['admin', 'devops', 'viewer'],
+  listProjectReleases: ['admin', 'devops'],
   activateProjectRelease: ['admin', 'devops'],
 }
 invariant(

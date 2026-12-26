@@ -96,6 +96,12 @@ tags:
   - name: WorkspaceAudit
 
 components:
+  responses:
+    DeploymentQueueUnavailable:
+      description: Delivery to the deployment queue failed. Check deployment history before retrying.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
 
   securitySchemes:
 
@@ -274,7 +280,7 @@ components:
         shared_files:
           type: array
           maxItems: 100
-          description: Extra shared files. Laravel/PHP/Node include .env; managed Go env protects .env.
+          description: Extra shared files. Managed .env stays private to the release even when listed here. Laravel, PHP and Node share .env only when unmanaged.
           items: { $ref: '#/components/schemas/RecipeRelativePath' }
         writable_dirs:
           type: array
@@ -1751,7 +1757,7 @@ components:
 
       writeOnly: true
 
-      description: Managed env document content. Secret content is never returned.
+      description: Write-only managed env document. The server counts Unicode characters after normalizing line endings to LF and skips full-line comments when resolving system variables.
 
     ManagedEnvMergeRequest:
 
@@ -4681,7 +4687,7 @@ paths:
 
       x-required-ability: read
 
-      x-required-roles: [ admin, devops, viewer ]
+      x-required-roles: [ admin, devops ]
 
       tags: [ Bindings ]
 
@@ -4697,6 +4703,12 @@ paths:
         - $ref: '#/components/parameters/ProjectId'
 
       responses:
+
+        "403":
+          description: Reading server inventory requires the admin or devops workspace role.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
 
         "200":
           description: Список биндингов
@@ -5621,7 +5633,7 @@ paths:
 
       x-required-ability: read
 
-      x-required-roles: [ admin, devops, viewer ]
+      x-required-roles: [ admin, devops ]
 
       tags: [ Bindings ]
 
@@ -5637,6 +5649,12 @@ paths:
         - $ref: '#/components/parameters/ProjectId'
 
       responses:
+
+        "403":
+          description: Reading server inventory requires the admin or devops workspace role.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
 
         "200":
           description: Список доступных серверов
@@ -5682,6 +5700,8 @@ paths:
                 stage: { type: string, enum: [ dev, staging, prod ] }
 
       responses:
+
+        "503": { $ref: '#/components/responses/DeploymentQueueUnavailable' }
 
         "202":
           description: Деплой поставлен в очередь
@@ -6287,6 +6307,8 @@ paths:
 
       responses:
 
+        "503": { $ref: '#/components/responses/DeploymentQueueUnavailable' }
+
         "200":
           description: Существующий deployment возвращён по idempotency key
           content:
@@ -6417,6 +6439,8 @@ paths:
 
       responses:
 
+        "503": { $ref: '#/components/responses/DeploymentQueueUnavailable' }
+
         "201":
           description: Новый деплой создан (retry)
           content:
@@ -6523,7 +6547,7 @@ paths:
 
       summary: Restore a verified pre-deploy database backup as a separate audited operation
 
-      description: Requires the exact phrase `RESTORE <deployment-id>`. Restore never runs implicitly as part of rollback.
+      description: Requires the exact phrase `RESTORE <deployment-id>`. The source backup must match the configured database target. Restore never runs implicitly as part of rollback.
 
       security: [ { sanctum: [ ] } ]
 
@@ -6545,6 +6569,8 @@ paths:
                 reason: { type: string, minLength: 1, maxLength: 255 }
 
       responses:
+
+        "503": { $ref: '#/components/responses/DeploymentQueueUnavailable' }
 
         "202":
           description: Separate restore audit deployment queued
@@ -6584,7 +6610,7 @@ paths:
 
       x-required-ability: read
 
-      x-required-roles: [ admin, devops, viewer ]
+      x-required-roles: [ admin, devops ]
 
       tags: [ Deployments ]
 
@@ -6616,6 +6642,12 @@ paths:
           schema: { type: string, enum: [ dev, staging, prod ] }
 
       responses:
+
+        "403":
+          description: Reading server inventory requires the admin or devops workspace role.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
 
         "200":
           description: Список успешных деплоев с зафиксированными release-каталогами.
@@ -8035,6 +8067,8 @@ paths:
 
       responses:
 
+        "503": { $ref: '#/components/responses/DeploymentQueueUnavailable' }
+
         "201": { description: Deploy queued }
 
         "200": { description: Skipped/dedup }
@@ -8066,6 +8100,8 @@ paths:
 
       responses:
 
+        "503": { $ref: '#/components/responses/DeploymentQueueUnavailable' }
+
         "201": { description: Deploy queued }
 
         "200": { description: Skipped/dedup }
@@ -8096,6 +8132,8 @@ paths:
         - $ref: '#/components/parameters/ProjectId'
 
       responses:
+
+        "503": { $ref: '#/components/responses/DeploymentQueueUnavailable' }
 
         "201": { description: Deploy queued }
 
@@ -8132,6 +8170,8 @@ paths:
 
       responses:
 
+        "503": { $ref: '#/components/responses/DeploymentQueueUnavailable' }
+
         "201": { description: Deploy queued }
 
         "200": { description: Skipped/dedup }
@@ -8165,6 +8205,8 @@ paths:
         - $ref: '#/components/parameters/ProjectId'
 
       responses:
+
+        "503": { $ref: '#/components/responses/DeploymentQueueUnavailable' }
 
         "201": { description: Deploy queued }
 
