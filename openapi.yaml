@@ -280,7 +280,7 @@ components:
         shared_files:
           type: array
           maxItems: 100
-          description: Extra shared files. Laravel/PHP/Node include .env; managed Go env protects .env.
+          description: Extra shared files. Managed .env stays private to the release even when listed here. Laravel, PHP and Node share .env only when unmanaged.
           items: { $ref: '#/components/schemas/RecipeRelativePath' }
         writable_dirs:
           type: array
@@ -1757,7 +1757,7 @@ components:
 
       writeOnly: true
 
-      description: Managed env document content. Secret content is never returned.
+      description: Write-only managed env document. The server counts Unicode characters after normalizing line endings to LF and skips full-line comments when resolving system variables.
 
     ManagedEnvMergeRequest:
 
@@ -4704,6 +4704,12 @@ paths:
 
       responses:
 
+        "403":
+          description: Reading server inventory requires the admin or devops workspace role.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
         "200":
           description: Список биндингов
           content:
@@ -5643,6 +5649,12 @@ paths:
         - $ref: '#/components/parameters/ProjectId'
 
       responses:
+
+        "403":
+          description: Reading server inventory requires the admin or devops workspace role.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
 
         "200":
           description: Список доступных серверов
@@ -6630,6 +6642,12 @@ paths:
           schema: { type: string, enum: [ dev, staging, prod ] }
 
       responses:
+
+        "403":
+          description: Reading server inventory requires the admin or devops workspace role.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
 
         "200":
           description: Список успешных деплоев с зафиксированными release-каталогами.
