@@ -5627,7 +5627,7 @@ paths:
 
       x-required-ability: read
 
-      x-required-roles: [ admin, devops, viewer ]
+      x-required-roles: [ admin, devops ]
 
       tags: [ Bindings ]
 
