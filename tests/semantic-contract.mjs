@@ -1072,7 +1072,7 @@ const commandPreview = spec.paths?.['/projects/{project}/servers/{binding_id}/co
 invariant(commandPreview?.operationId === 'validateProjectServerCommands', 'binding command preview operation is required')
 equal(commandPreview['x-required-roles'], ['admin', 'devops'], 'preview requires the existing resource-edit role')
 invariant(commandPreview['x-required-ability'] === 'admin', 'preview requires admin PAT ability intersected with role')
-equal(commandPreview.security, [{ sanctum: [] }], 'preview uses existing Sanctum authentication')
+equal(commandPreview.security, [{ bearerAuth: [] }], 'preview uses bearer authentication')
 invariant(commandPreview.requestBody?.required === false, 'current-binding preview body must be optional')
 equal(commandPreview.requestBody.content['application/json'].schema, { $ref: '#/components/schemas/ValidateProjectServerCommandsRequest' }, 'preview must use its closed draft')
 equal(commandPreview.responses['200'].content['application/json'].schema, { $ref: '#/components/schemas/CommandValidationReport' }, 'preview response must be the safe report')
