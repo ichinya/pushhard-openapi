@@ -1329,6 +1329,14 @@ for (const path of outsideSurfacePaths) {
   invariant(!spec.paths?.[path], `path ${path} must stay outside the OpenAPI/MCP surface`)
 }
 invariant(spec.paths?.['/webhook/gitverse/{project}']?.post?.operationId === 'receiveGitverseWebhook', 'gitverse webhook receiver must be documented like github/gitlab')
+for (const op of [
+  spec.paths['/webhook/gitverse/{project}'].post,
+  spec.paths['/webhook/deploy/{project}/{token}'].get,
+  spec.paths['/webhook/deploy/{project}/{token}'].post,
+]) {
+  equal(op.responses['202'], { $ref: '#/components/responses/WebhookAccepted' }, op.operationId + ' must acknowledge asynchronous verification')
+  invariant(!op.responses['201'], op.operationId + ' must not promise synchronous source resolution')
+}
 for (const receiver of ['receiveGithubWebhook', 'receiveGitlabWebhook', 'receiveGitverseWebhook']) {
   const op = Object.values(spec.paths).flatMap((p) => Object.values(p ?? {})).find((o) => o?.operationId === receiver)
   invariant(op && Array.isArray(op.security) && op.security.length === 0, `webhook receiver ${receiver} must remain public (security: [])`)

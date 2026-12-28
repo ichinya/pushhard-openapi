@@ -97,6 +97,26 @@ tags:
 
 components:
   responses:
+    WebhookAccepted:
+      description: |
+        The deployment is saved and queued for background source verification.
+        A failed verification blocks the runner and is recorded in deployment history.
+        If a deployment is already active, the event is skipped instead.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [ok]
+            properties:
+              ok: { type: boolean, enum: [true] }
+              deployment_id: { type: string }
+              skipped: { type: string, enum: [active_deployment] }
+              active_deployment_id: { type: string }
+              active_deployment_status: { type: string }
+            oneOf:
+              - required: [deployment_id]
+              - required: [skipped, active_deployment_id, active_deployment_status]
+
     DeploymentQueueUnavailable:
       description: Delivery to the deployment queue failed. Check deployment history before retrying.
       content:
@@ -8069,13 +8089,15 @@ paths:
 
         "503": { $ref: '#/components/responses/DeploymentQueueUnavailable' }
 
-        "201": { description: Deploy queued }
+        "202": { $ref: '#/components/responses/WebhookAccepted' }
 
         "200": { description: Skipped/dedup }
 
         "400": { description: Bad request }
 
-        "422": { description: Immutable source snapshot or critical-files comparison could not be established; no deploy is queued. }
+        "401": { description: Invalid secret }
+
+        "422": { description: Invalid supplied revision or deployment policy blocked the event. }
 
     post:
 
@@ -8102,13 +8124,15 @@ paths:
 
         "503": { $ref: '#/components/responses/DeploymentQueueUnavailable' }
 
-        "201": { description: Deploy queued }
+        "202": { $ref: '#/components/responses/WebhookAccepted' }
 
         "200": { description: Skipped/dedup }
 
         "400": { description: Bad request }
 
-        "422": { description: Configured ref could not be resolved to an immutable full commit SHA; no deploy is queued. }
+        "401": { description: Invalid secret }
+
+        "422": { description: Invalid supplied revision or deployment policy blocked the event. }
 
   /webhook/github/{project}:
 
@@ -8195,10 +8219,10 @@ paths:
       security: [ ]
 
       description: |
-        Uses the project's custom webhook secret: the URL token, the
-        `?secret=` query parameter, or the `X-Webhook-Secret` header must
-        match the configured secret. A non-zero full 40-character `after` SHA
-        is required. Throttled 30/мин.
+        Uses the project's custom webhook secret in the query parameter
+        secret or the X-Webhook-Secret header. The worker resolves the configured
+        branch and verifies it against the non-zero full 40-character after SHA
+        when supplied. Throttled 30/мин.
 
       parameters:
 
@@ -8208,7 +8232,7 @@ paths:
 
         "503": { $ref: '#/components/responses/DeploymentQueueUnavailable' }
 
-        "201": { description: Deploy queued }
+        "202": { $ref: '#/components/responses/WebhookAccepted' }
 
         "200": { description: Skipped/dedup }
 
@@ -8216,4 +8240,4 @@ paths:
 
         "401": { description: Bad signature }
 
-        "422": { description: Immutable source snapshot or critical-files comparison failed closed; no deploy is queued. }
+        "422": { description: Invalid supplied revision or deployment policy blocked the event. }
