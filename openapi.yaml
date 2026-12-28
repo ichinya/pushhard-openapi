@@ -105,7 +105,7 @@ components:
 
   securitySchemes:
 
-    sanctum:
+    bearerAuth:
 
       type: http
 
@@ -2615,7 +2615,7 @@ components:
             - enum: [ manual_ui, pat, webhook, schedule, retry, rollback, restore ]
             - { type: string, nullable: true, not: { type: string } }
 
-        actor_token_id: { type: integer, nullable: true, description: Safe Sanctum token database id for PAT attribution; never token plaintext or hash. }
+        actor_token_id: { type: integer, nullable: true, description: Safe access token database id for PAT attribution; never token plaintext or hash. }
 
         actor_display_name: { type: string, nullable: true, description: "Safe actor reference (user name, PAT token name or provider delivery id); retry and rollback identify the current authenticated operator, never the source actor or a secret." }
 
@@ -2888,7 +2888,7 @@ components:
       type: object
 
       description: |
-        Sanctum Personal Access Token metadata. The `token` hash column is
+        Personal Access Token metadata. The `token` hash column is
         never serialized; the plain-text token is returned exactly once by
         POST /tokens in a separate `plain_text_token` field.
 
@@ -3622,7 +3622,7 @@ paths:
 
       description: Завершает текущую пользовательскую сессию. При наличии сессии инвалидирует её и обновляет CSRF-токен; возвращает сообщение об успешном выходе.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       responses:
 
@@ -3657,7 +3657,7 @@ paths:
 
       description: Возвращает публичные данные пользователя, определённого текущей сессией или персональным API-токеном.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       responses:
 
@@ -3691,7 +3691,7 @@ paths:
         Частичное обновление name и/или email аутентифицированного
         пользователя. Оба поля опциональны; передаются только изменяемые.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       requestBody:
         required: false
@@ -3742,7 +3742,7 @@ paths:
         shared workspace также требует сохранения другого Admin. Workspace
         selector не используется. Аккаунт, созданный через внешний провайдер
         без пароля, сначала должен установить пароль штатным recovery flow.
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
       requestBody:
         required: true
         content:
@@ -3801,7 +3801,7 @@ paths:
         (throttle 5 запросов в минуту) для защиты от перебора
         current_password при компрометации сессии.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       requestBody:
         required: true
@@ -3852,7 +3852,7 @@ paths:
         подтверждённого email письмо повторно не отправляется — ответ
         тот же safe 202 без раскрытия состояния. Подписанный URL из
         письма доставляется только получателю; throttling — safe 429.
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
       responses:
         "202":
           description: Письмо принято в доставку (или email уже подтверждён — повтор не отправляется)
@@ -3880,7 +3880,7 @@ paths:
         или неверный hash/подпись — safe 403 без раскрытия деталей.
         Повторный вызов для уже подтверждённого email — идемпотентный
         200. Доступ повышающий (admission D5) — PAT-ceiling admin.
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
       parameters:
         - $ref: '#/components/parameters/VerifyUserId'
         - $ref: '#/components/parameters/VerifyHash'
@@ -3924,7 +3924,7 @@ paths:
 
       summary: Список токенов текущего пользователя
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       description: |
         Возвращает PAT текущего пользователя без хеша. Для token-auth
@@ -3958,7 +3958,7 @@ paths:
 
       summary: Создать Personal Access Token
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       description: |
         Создаёт PAT и возвращает plain-text значение ОДИН РАЗ. Сохраните его —
@@ -4008,7 +4008,7 @@ paths:
 
       summary: Abilities текущего токена (для MCP introspection)
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       description: |
         Возвращает abilities текущего access token. Для session-auth
@@ -4056,7 +4056,7 @@ paths:
 
       summary: Отозвать токен
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       description: |
         Отзывает PAT по числовому id (НЕ PublicId). Для token-auth требует `admin`.
@@ -4095,7 +4095,7 @@ paths:
 
       description: Возвращает пагинированный список проектов выбранного workspace, доступных текущему пользователю.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -4130,7 +4130,7 @@ paths:
 
       description: Создаёт проект в выбранном workspace с настройками репозитория и доступа к нему. Возвращает данные созданного проекта.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -4184,7 +4184,7 @@ paths:
 
       description: Проверяет доступ к репозиторию с переданными параметрами авторизации без создания проекта. Возвращает результат проверки и доступные сведения о репозитории.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -4235,7 +4235,7 @@ paths:
 
       description: Возвращает данные проекта по его public ULID в выбранном workspace. Отсутствующий или недоступный проект возвращает одинаковый ответ 404.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -4270,7 +4270,7 @@ paths:
 
       description: Обновляет переданные настройки проекта и доступа к репозиторию в выбранном workspace. Возвращает актуальные публичные данные проекта.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -4323,7 +4323,7 @@ paths:
 
       description: Удаляет доступный пользователю проект в выбранном workspace. Успешный ответ 204 не содержит тела.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -4356,7 +4356,7 @@ paths:
 
       description: Возвращает настройки custom deploy-hook проекта и подписанный URL для запуска деплоя. Доступ к секрету ограничен ролями admin и devops выбранного workspace.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -4385,7 +4385,7 @@ paths:
 
       description: Создаёт или обновляет custom deploy-hook проекта. Параметр rotate перевыпускает секрет; ответ содержит настройки и подписанный URL hook.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -4433,7 +4433,7 @@ paths:
 
       description: Legacy POST-алиас настройки custom deploy-hook проекта. Поддерживает включение hook и перевыпуск секрета через rotate с теми же проверками доступа.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -4479,7 +4479,7 @@ paths:
 
       description: Legacy PUT-алиас настройки custom deploy-hook проекта. Создаёт или обновляет hook и возвращает его настройки и подписанный URL.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -4527,7 +4527,7 @@ paths:
 
       description: Возвращает настройки hook для каждого поддерживаемого провайдера проекта. Обычный просмотр не раскрывает секреты и подписанные deploy URL.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -4561,7 +4561,7 @@ paths:
 
       description: Создаёт или обновляет webhook указанного провайдера проекта. Секрет возвращается при создании или явной ротации; повторное обновление без rotate сохраняет существующий секрет.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -4618,7 +4618,7 @@ paths:
 
       description: Меняет enabled у существующего webhook указанного провайдера проекта и возвращает настройки без раскрытия секрета.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -4663,7 +4663,7 @@ paths:
 
       description: Удаляет настройки webhook указанного провайдера проекта. Успешный ответ 204 не содержит тела.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -4695,7 +4695,7 @@ paths:
 
       description: Возвращает привязанные к проекту серверы с настройками binding и stage в выбранном workspace.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -4732,7 +4732,7 @@ paths:
 
       description: Привязывает доступный сервер к проекту с указанными настройками stage и рецепта деплоя. Повторная привязка той же комбинации возвращает 409.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -4819,7 +4819,7 @@ paths:
 
       description: Обновляет metadata биндинга; legacy secret-поля требуют соответствующий expected revision.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -4889,7 +4889,7 @@ paths:
 
       description: Удаляет привязку сервера к проекту по числовому binding_id. Успешный ответ 204 не содержит тела.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -4927,7 +4927,7 @@ paths:
         config может контролируемо увеличить конечные budgets. Exceed: inventory_limit_exceeded, incomplete/null
         unknown/no apply; новый complete preview после изменения budgets.
       security:
-        - sanctum: []
+        - bearerAuth: []
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
         - $ref: '#/components/parameters/ProjectId'
@@ -5015,7 +5015,7 @@ paths:
         existing SSH trust. Нет фиктивного Deployment, API-local executable или arbitrary download. Read-only
         preview может быть доступен при закрытом destructive gate. 10 requests/min.
       security:
-        - sanctum: []
+        - bearerAuth: []
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
         - $ref: '#/components/parameters/ProjectId'
@@ -5111,7 +5111,7 @@ paths:
         конфликтует409. Изменившийся preview требует нового snapshot. После завершения — новый preview
         и отдельный обычный apply.10 requests/min; private evidence/credentials/paths не выдаются.
       security:
-        - sanctum: []
+        - bearerAuth: []
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
         - $ref: '#/components/parameters/ProjectId'
@@ -5201,7 +5201,7 @@ paths:
         отозванную authority; revoke после committed permit блокирует следующие candidates. Legacy требует
         proven historical lineage/idle; unknown сохраняется и не закрывает R4. 10 requests/min.
       security:
-        - sanctum: []
+        - bearerAuth: []
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
         - $ref: '#/components/parameters/ProjectId'
@@ -5288,7 +5288,7 @@ paths:
         rollback copy. Pin сохраняется при restart/limit decrease и не исчезает через scope cascade. 10
         requests/min.
       security:
-        - sanctum: []
+        - bearerAuth: []
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
         - $ref: '#/components/parameters/ProjectId'
@@ -5381,7 +5381,7 @@ paths:
         logical/allocated bytes и protected overflow. Unknown/partial/quarantine отдельно от deleted;
         maintenance failure не меняет primary deployment verdict.
       security:
-        - sanctum: []
+        - bearerAuth: []
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
         - $ref: '#/components/parameters/ProjectId'
@@ -5465,7 +5465,7 @@ paths:
         404. Throttled to 10 requests per minute. Returns bounded static warnings/errors/unknown
         states; never executes submitted scripts, updates inventory, saves options or queues a
         deployment. Signature freshness is not permission; execution rechecks current inputs.
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
         - $ref: '#/components/parameters/ProjectId'
@@ -5532,7 +5532,7 @@ paths:
 
       description: Применяет Merge, Replace или Clear к одному scope при совпадении expected revision.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -5586,7 +5586,7 @@ paths:
 
       description: Deprecated migration surface; каждое переданное secret-поле требует соответствующий expected revision.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -5641,7 +5641,7 @@ paths:
 
       description: Возвращает доступные в выбранном workspace серверы, которые ещё не привязаны к указанному проекту.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -5680,7 +5680,7 @@ paths:
 
       description: Проверяет binding сервера, stage и параметры проекта и ставит деплой в очередь. Принятая задача возвращает 202 с public ULID деплоя и статусом queued.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -5737,7 +5737,7 @@ paths:
 
       description: Возвращает предпросмотр допустимых системных переменных переданного шаблона для проекта без запуска деплоя и раскрытия секретных значений.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -5808,7 +5808,7 @@ paths:
 
       description: Возвращает только доступные текущему пользователю deployments без поля `log`.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -5846,7 +5846,7 @@ paths:
 
       description: Возвращает persisted `log` только для deployment доступного текущему пользователю.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -5885,7 +5885,7 @@ paths:
 
       description: Запрашивает отмену доступного пользователю деплоя указанного проекта. Возвращает статус cancelled либо ошибку, если текущее состояние не допускает отмену.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -5930,7 +5930,7 @@ paths:
 
       description: Возвращает пагинированный список серверов выбранного workspace, доступных текущему пользователю.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -5964,7 +5964,7 @@ paths:
 
       description: Регистрирует сервер в выбранном workspace по переданным настройкам подключения и возвращает публичные данные созданного сервера.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -6022,7 +6022,7 @@ paths:
 
       description: Возвращает публичные настройки доступного сервера по его public ULID. Отсутствующий или недоступный сервер возвращает одинаковый ответ 404.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -6073,7 +6073,7 @@ paths:
         auth_type, ssh_key_path, ssh_key_content, password) — только
         Admin. Unknown-поля в body отклоняются с 422 (закрытая схема).
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -6142,7 +6142,7 @@ paths:
 
       description: Удаляет запись доступного сервера в выбранном workspace. Успешный ответ 204 не содержит тела.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -6179,7 +6179,7 @@ paths:
         добавляет advisory evaluation; deployment runtime всегда перепроверяет
         authoritative topology самостоятельно.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -6248,7 +6248,7 @@ paths:
 
       description: Возвращает метрики состояния доступного пользователю сервера в выбранном workspace. Недоступный сервер возвращает 404.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -6285,7 +6285,7 @@ paths:
 
       description: Создание и idempotent replay возвращают log-free deployment summary.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -6337,7 +6337,7 @@ paths:
 
       description: Возвращает deployments только из доступных текущему пользователю проектов и без поля `log`.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -6393,7 +6393,7 @@ paths:
 
       description: Возвращает persisted `log` только для deployment доступного текущему пользователю.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -6430,7 +6430,7 @@ paths:
 
       description: Возвращает log-free summary нового deployment. Повторяет только зафиксированный immutable full commit SHA и записывает текущего authenticated operator.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -6481,7 +6481,7 @@ paths:
 
       description: Ставит в очередь безопасное переключение на предыдущий подходящий релиз и фиксирует причину отката. Если состояние, рецепт или план восстановления не допускают откат, операция отклоняется до запуска.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -6549,7 +6549,7 @@ paths:
 
       description: Requires the exact phrase `RESTORE <deployment-id>`. The source backup must match the configured database target. Restore never runs implicitly as part of rollback.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -6618,7 +6618,7 @@ paths:
 
       description: Возвращает доступные для активации релизы binding, выбранного через server_id и stage. Для каждого релиза указывает текущий маркер и контекст сравнения source revisions.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -6713,7 +6713,7 @@ paths:
 
       description: Ставит в очередь переключение binding на указанный исторический релиз с обязательной причиной. Применяет проверки безопасного переключения и, при необходимости, подтверждения разрушающей миграции.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
         - $ref: '#/components/parameters/WorkspaceSelector'
@@ -6787,7 +6787,7 @@ paths:
         пользователя, а не выбранный workspace; selector здесь не нужен и
         не принимается; чужие workspace и их существование не раскрываются.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
 
       responses:
@@ -6830,7 +6830,7 @@ paths:
         собственного workspace (роль — per-workspace). PAT '*' не создаёт
         членство; селектор и body workspace_id здесь не принимаются.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       requestBody:
         required: true
@@ -6883,7 +6883,7 @@ paths:
         отсутствующий workspace возвращают одинаковый safe 404 без деталей
         чужого ресурса; membership не создаётся и не расширяется.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
 
@@ -6938,7 +6938,7 @@ paths:
         Archived workspace не принимает mutations — 409. ownership-поля
         в body запрещены (422).
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
 
@@ -7009,7 +7009,7 @@ paths:
         audit сохраняется по retention policy (tombstone), без FK cascade
         чужих данных.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
 
@@ -7065,7 +7065,7 @@ paths:
         при running deployment — 409. Personal workspace архивировать
         нельзя (409).
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
 
@@ -7122,7 +7122,7 @@ paths:
         archived shared workspace в active. Personal workspace и уже
         active workspace — 409.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
 
@@ -7179,7 +7179,7 @@ paths:
         permission-aware UI. Отражает backend authorization, не заменяет
         его; чужой workspace — safe 404.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
 
@@ -7235,7 +7235,7 @@ paths:
         Management-операция (D2): только Admin. DevOps/Viewer получают 403;
         чужой workspace — safe 404.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
 
@@ -7296,7 +7296,7 @@ paths:
         общим workspace lock: конкурентные изменения не оставляют workspace
         без активного Admin.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
 
@@ -7366,7 +7366,7 @@ paths:
         membership-authority не действует: fresh requests/чувствительные
         side effects повторно авторизуются (D2 revocation).
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
 
@@ -7423,7 +7423,7 @@ paths:
         единственный Admin shared workspace — 409 (last_admin).
         Чужой workspace — safe 404.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
 
@@ -7481,7 +7481,7 @@ paths:
         не меняет. Throttling per actor/workspace/recipient fingerprint —
         safe 429.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
 
@@ -7559,7 +7559,7 @@ paths:
         Только Admin. Raw token и его digest никогда не раскрываются —
         только state/expiry. Чужой workspace — safe 404.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
 
@@ -7619,7 +7619,7 @@ paths:
         продлевается на TTL 7 суток, письмо доставляется получателю.
         Raw token в ответе отсутствует. Throttling — safe 429.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
 
@@ -7686,7 +7686,7 @@ paths:
         authority отзывает pending-приглашения системно (stale Admin
         invitation не создаёт нового Admin).
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
 
@@ -7763,7 +7763,7 @@ paths:
         Ceiling admin: acceptance повышает доступ, read-only PAT не
         принимает приглашения. Throttling — safe 429 (throttled).
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
 
@@ -7851,7 +7851,7 @@ paths:
         safe 404. Заголовок, конфликтующий с приглашением, — 409
         workspace_selector_conflict.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
 
@@ -7920,7 +7920,7 @@ paths:
         не пишет domain audit. Retention — 90 суток по умолчанию
         (retained_until).
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
 
@@ -7990,7 +7990,7 @@ paths:
         allowlist-поля, без raw secrets. Отмена экспорта прекращает
         новые chunks.
 
-      security: [ { sanctum: [ ] } ]
+      security: [ { bearerAuth: [ ] } ]
 
       parameters:
 
