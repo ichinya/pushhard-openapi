@@ -942,6 +942,28 @@ assertClosedObject(options, 'ServerBindingRecipeOptions')
 invariant(!options.anyOf && !options.oneOf, 'options must have one closed object shape')
 const createBinding = spec.paths['/projects/{project}/servers'].post.requestBody.content['application/json'].schema
 const updateBinding = schema(spec, 'UpdateProjectServerBindingRequest')
+invariant(!('server_id' in updateBinding.properties), 'the target of a binding is immutable')
+invariant(responseBinding.properties.env_example_fallback?.type === 'boolean', 'missing environment fallback flag')
+const detailBinding = schema(spec, 'ServerDetailBinding')
+equal(schema(spec, 'ServerDetail').allOf[1].properties.bindings.items.$ref, '#/components/schemas/ServerDetailBinding', 'server detail must use the project-facing binding')
+for (const name of ['binding_id', 'project_id', 'project_name', 'github_repo', 'github_branch']) {
+  invariant(name in detailBinding.properties, `missing server detail binding field ${name}`)
+}
+for (const id of ['listProjects', 'listServers', 'listProjectDeployments', 'listGlobalDeployments']) {
+  const params = findOperationById(id).parameters.map(p => p.$ref ? spec.components.parameters[p.$ref.split('/').pop()] : p)
+  const query = Object.fromEntries(params.filter(p => p.in === 'query').map(p => [p.name, p.schema]))
+  invariant(query.page?.minimum === 1 && query.per_page?.maximum === 100, `missing pagination bounds on ${id}`)
+  if (id.endsWith('Deployments')) {
+    for (const key of ['stage', 'status', 'server_id']) invariant(key in query, `missing ${key} on ${id}`)
+  }
+}
+for (const [id, key] of [['updateServer', 'auth_type'], ['legacyTriggerDeploy', 'stage']]) {
+  const input = findOperationById(id).requestBody.content['application/json'].schema
+  invariant(input.properties[key].nullable === true, `${id} must allow null for ${key}`)
+}
+for (const [id, codes] of [['createProject', [504]], ['legacyTriggerDeploy', [409, 422]], ['triggerProjectDeploy', [422]]]) {
+  for (const code of codes) invariant(code in findOperationById(id).responses, `missing ${code} on ${id}`)
+}
 for (const [name, body] of [['create', createBinding], ['update', updateBinding]]) {
   assertNullableResponseRef(body.properties.recipe_options, `${name} recipe_options`, 'ServerBindingRecipeOptions', 'object')
   invariant(!body.properties.recipe_options_compatibility, 'compatibility diagnostics must not be writable')
